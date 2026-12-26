@@ -24,6 +24,33 @@ Counted from the label files (bounding boxes per image).
 
 Most images contain 3 persons; images with 0-2 persons are few, so per-count performance estimates for those cases are based on small samples.
 
+## Capture
+
+- Still images captured every 1 to a few seconds from about 4-5 camera angles in a single karaoke room; the images are not consecutive video frames.
+- The train/validation split is by capture period (period A for training, period B for validation), not a random split, so that near-identical frames from the same period do not leak across the split.
+- The intended use is person counting in an unmanned karaoke room.
+
+## Sample images
+
+Validation examples (160 x 120, shown at native resolution):
+
+| 3 persons | 2 persons | 1 person | 0 persons |
+|---|---|---|---|
+| ![3 persons](examples/val_000001.jpg) | ![2 persons](examples/val_000051.jpg) | ![1 person](examples/val_000057.jpg) | ![0 persons](examples/val_000060.jpg) |
+
+## Annotation
+
+- One class, `person`. Bounding boxes only (no segmentation masks), in YOLO format: one text file per image, one line per person as `0 x_center y_center width height` with coordinates normalized to 0-1.
+- Images with no person have an empty label file, with one exception: `images/val/000000.jpg` contains no person and has no label file. Detection frameworks such as Ultralytics treat a missing label file as a background (0-person) image, so this does not affect training or evaluation.
+- Label audit: all labels were audited against the images. One validation label file (`labels/val/000148.txt`) was found to contain boxes copied from a different image and was corrected; the corrected version is included here. No other label errors were found.
+
+## Known limitations
+
+- Single environment: all images come from one karaoke room, one camera, and a small number of people. Performance may not transfer to other rooms, cameras, or populations.
+- Most images contain 3 persons; images with 0-2 persons are few (see the distribution table above), so per-count performance for those cases is based on small samples.
+- Single fixed split: results on the validation split may depend on this particular period A/B split. Cross-validation is recommended for robust comparisons.
+- Low resolution (160 x 120): fine details such as posture or identity are not available; the dataset is intended for person detection and counting, not identification.
+
 ## Usage
 
 Annotations are in YOLO format and `data.yaml` is provided for use with [Ultralytics YOLO](https://docs.ultralytics.com/).
@@ -88,7 +115,8 @@ Mean over 3 seeds, evaluated on the validation split (from our IPSJ manuscript):
 ```
 images/train/  images/val/
 labels/train/  labels/val/
-data.yaml
+examples/      (sample images shown above)
+data.yaml  README.md  LICENSE  CITATION.cff
 ```
 
 ## License
