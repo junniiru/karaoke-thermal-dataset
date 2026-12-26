@@ -42,14 +42,13 @@ Validation examples (160 x 120, shown at native resolution):
 
 - One class, `person`. Bounding boxes only (no segmentation masks), in YOLO format: one text file per image, one line per person as `0 x_center y_center width height` with coordinates normalized to 0-1.
 - Images with no person have an empty label file, with one exception: `images/val/000000.jpg` contains no person and has no label file. Detection frameworks such as Ultralytics treat a missing label file as a background (0-person) image, so this does not affect training or evaluation.
-- Label audit: all labels were audited against the images. One validation label file (`labels/val/000148.txt`) was found to contain boxes copied from a different image and was corrected; the corrected version is included here. No other label errors were found.
+- Label audit: All labels were audited against the images; one validation label error was found and corrected.
 
 ## Known limitations
-
-- Single environment: all images come from one karaoke room, one camera, and a small number of people. Performance may not transfer to other rooms, cameras, or populations.
-- Most images contain 3 persons; images with 0-2 persons are few (see the distribution table above), so per-count performance for those cases is based on small samples.
-- Single fixed split: results on the validation split may depend on this particular period A/B split. Cross-validation is recommended for robust comparisons.
-- Low resolution (160 x 120): fine details such as posture or identity are not available; the dataset is intended for person detection and counting, not identification.
+- Single environment: all images come from one karaoke room and one camera, so performance may not transfer elsewhere.
+- Most images contain 3 persons, so performance for 0-2 persons rests on small samples.
+- Single fixed period A/B split: cross-validation is recommended for robust comparisons.
+- Low resolution (160 x 120) suits person detection and counting, not identification.
 
 ## Usage
 
