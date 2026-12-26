@@ -5,3 +5,7 @@ authors:
   - family-names: "Nishidate"
     given-names: "Juniru"
 license: CC-BY-4.0
+keywords:
+  - person detection
+  - human detection
+  - thermal infrared

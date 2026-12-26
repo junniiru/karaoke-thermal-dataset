@@ -1,6 +1,6 @@
 # Karaoke Thermal Dataset
 
-Low-resolution thermal-infrared person detection dataset captured in a karaoke room environment.
+Low-resolution thermal-infrared person detection dataset captured in a karaoke room environment. Person detection is also referred to as human detection in thermal-imaging literature; this dataset uses the class name `person`, following the COCO convention.
 
 > **Status: private / not yet released.** Licensed under CC BY 4.0 (see LICENSE). Not yet publicly released.
 
