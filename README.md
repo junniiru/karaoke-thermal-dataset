@@ -2,7 +2,7 @@
 
 Low-resolution thermal-infrared person detection dataset captured in a karaoke room environment.
 
-> **Status: private / not yet released.** License and citation method are not yet decided. Do not redistribute.
+> **Status: private / not yet released.** Licensed under CC BY 4.0 (see LICENSE). Not yet publicly released.
 
 ## Overview
 - Camera: FLIR Lepton 3.5
@@ -20,7 +20,7 @@ data.yaml
 ```
 
 ## License
-Not yet decided.
+This dataset is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). See the LICENSE file for details.
 
 ## Citation
-Not yet decided.
+Attribution example: Karaoke Thermal Dataset by Juniru Nishidate, licensed under CC BY 4.0
